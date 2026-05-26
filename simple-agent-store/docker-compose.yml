@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:15
+    container_name: biz_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: biz_user
+      POSTGRES_PASSWORD: biz_password
+      POSTGRES_DB: biz_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: biz_app
+    restart: always
+    ports:
+      - "7860:7860"
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://biz_user:biz_password@db:5432/biz_db
+    depends_on:
+      - db
+
+volumes:
+  pgdata:

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizAgent — Acceso</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="auth-page">
+
+    <div class="auth-card">
+        <div class="auth-logo">🤖</div>
+        <h1>BizAgent</h1>
+        <p class="auth-subtitle">Tu asistente de negocios inteligente</p>
+
+        <!-- Tabs -->
+        <div class="auth-tabs">
+            <button class="tab-btn {% if active_tab == 'register' %}{% else %}active{% endif %}"
+                    onclick="showTab('login')" id="tab-login">
+                Iniciar sesión
+            </button>
+            <button class="tab-btn {% if active_tab == 'register' %}active{% endif %}"
+                    onclick="showTab('register')" id="tab-register">
+                Crear cuenta
+            </button>
+        </div>
+
+        <!-- Alerts -->
+        {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+        {% endif %}
+        {% if success %}
+        <div class="alert alert-success">{{ success }}</div>
+        {% endif %}
+
+        <!-- Login form -->
+        <form id="form-login" method="post" action="/login"
+              style="{% if active_tab == 'register' %}display:none{% endif %}">
+            <div class="field">
+                <input type="text" name="username" placeholder="Nombre de usuario"
+                       required autocomplete="username" autofocus>
+            </div>
+            <div class="field">
+                <input type="password" name="password" placeholder="Contraseña"
+                       required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn-primary">Entrar</button>
+        </form>
+
+        <!-- Register form -->
+        <form id="form-register" method="post" action="/register"
+              style="{% if active_tab != 'register' %}display:none{% endif %}">
+            <div class="field">
+                <input type="text" name="username" placeholder="Nombre de usuario"
+                       required autocomplete="username">
+            </div>
+            <div class="field">
+                <input type="password" name="password" placeholder="Contraseña"
+                       required autocomplete="new-password">
+            </div>
+            <button type="submit" class="btn-primary">Registrarme</button>
+        </form>
+    </div>
+
+    <script>
+        function showTab(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('form-login').style.display  = isLogin ? 'flex' : 'none';
+            document.getElementById('form-register').style.display = isLogin ? 'none' : 'flex';
+            document.getElementById('tab-login').classList.toggle('active', isLogin);
+            document.getElementById('tab-register').classList.toggle('active', !isLogin);
+        }
+    </script>
+</body>
+</html>

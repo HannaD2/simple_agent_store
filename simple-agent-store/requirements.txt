@@ -1,0 +1,19 @@
+# Web
+fastapi
+uvicorn
+python-multipart
+jinja2
+itsdangerous
+
+# Agent
+python-dotenv
+langchain
+langchain-openai
+langgraph
+
+# Tools
+pandas
+
+# Auth & DB
+bcrypt
+psycopg2-binary

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizAgent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Markdown renderer -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body class="chat-page">
+
+<div class="chat-layout">
+
+    <!-- ── Sidebar ───────────────────────────────────────────────── -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-logo">🤖</span>
+            <span class="sidebar-brand">BizAgent</span>
+        </div>
+
+        <button class="btn-new-chat" onclick="newSession()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Nueva conversación
+        </button>
+
+        <p class="sessions-label">Conversaciones</p>
+
+        <nav class="sessions-list" id="sessions-list">
+            {% for session_id, title in sessions %}
+            <div class="session-item" data-id="{{ session_id }}"
+                 onclick="switchSession('{{ session_id }}', this.querySelector('.session-title').textContent)">
+                <svg class="session-icon" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span class="session-title">{{ title }}</span>
+            </div>
+            {% else %}
+            <div class="sessions-empty">Sin conversaciones aún</div>
+            {% endfor %}
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-pill">
+                <span class="user-avatar-icon">👤</span>
+                <span class="user-name">{{ username }}</span>
+            </div>
+            <a href="/logout" class="btn-logout">Salir</a>
+        </div>
+    </aside>
+
+    <!-- ── Main chat ─────────────────────────────────────────────── -->
+    <main class="chat-main">
+        <header class="chat-header">
+            <span id="chat-title">🤖 BizAgent</span>
+        </header>
+
+        <div class="messages-container" id="messages-container">
+            <div class="welcome-state" id="welcome-state">
+                <div class="welcome-icon">🤖</div>
+                <h2>¡Hola, {{ username }}!</h2>
+                <p>¿En qué puedo ayudarte hoy?</p>
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <form class="chat-form" id="chat-form" onsubmit="sendMessage(event)">
+                <input
+                    type="text"
+                    id="message-input"
+                    placeholder="Escribe tu mensaje..."
+                    autocomplete="off"
+                >
+                <button type="submit" id="send-btn" aria-label="Enviar">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2.5"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"/>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </main>
+
+</div>
+
+<script>
+    // Expose username to JS
+    window.BIZ_USERNAME = "{{ username }}";
+
+    // Auto-load most recent session on page load
+    window.addEventListener('DOMContentLoaded', () => {
+        const first = document.querySelector('.session-item');
+        if (first) {
+            const title = first.querySelector('.session-title').textContent;
+            switchSession(first.dataset.id, title);
+        }
+    });
+</script>
+<script src="/static/js/chat.js"></script>
+</body>
+</html>

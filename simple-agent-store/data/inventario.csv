@@ -1,0 +1,5 @@
+id,producto,cantidad,minimo,precio_unidad
+1,Café en grano,5,10,15.50
+2,Vasos papel,100,50,0.10
+3,Azúcar sachets,20,100,0.05
+4,Leche entera,3,12,1.20
