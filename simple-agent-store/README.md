@@ -28,7 +28,7 @@ Agente de negocios conversacional construido con **LangGraph** y **OpenAI**, con
 ### 1. Clonar el repositorio
 
 ```bash
-git clone <url-del-repositorio>
+git clone <https://github.com/HannaD2/simple_agent_store.git>
 cd simple-agetn-store
 ```
 
